@@ -1,20 +1,36 @@
-// Monta a página na ordem em que o visitante lê.
+// Monta a página e guarda qual tela está ampliada no visor.
+import { useState } from 'react';
+import Cabecalho from './components/Cabecalho.jsx';
 import Abertura from './components/Abertura.jsx';
 import Galeria from './components/Galeria.jsx';
+import Destaque from './components/Destaque.jsx';
 import Encomendas from './components/Encomendas.jsx';
 import Trajetoria from './components/Trajetoria.jsx';
-import Rodape from './components/Rodape.jsx';
+import Contato from './components/Contato.jsx';
+import Visor from './components/Visor.jsx';
+import { obras } from './dados/obras.js';
 
 export default function App() {
+  // null = visor fechado. Senão: { id da obra aberta, lista em que as setas navegam }
+  const [aberta, setAberta] = useState(null);
+  const abrir = (id, lista = obras) => setAberta({ id, lista });
+
   return (
     <>
-      <Abertura />
+      <a className="pular" href="#telas">Ir para as telas</a>
+      <Cabecalho />
       <main>
-        <Galeria />
+        <Abertura />
+        <Galeria abrir={abrir} />
+        <Destaque abrir={abrir} />
         <Encomendas />
         <Trajetoria />
+        <Contato />
       </main>
-      <Rodape />
+      <footer className="faixa">
+        <p>© 2026 Elisa Coelho. As obras e imagens pertencem à artista.</p>
+      </footer>
+      <Visor aberta={aberta} mudar={setAberta} />
     </>
   );
 }

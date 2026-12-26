@@ -1,47 +1,36 @@
-// Galeria com filtro por tema. Cada obra tem seu próprio link de WhatsApp.
+// Galeria com filtro por tema. Tocar numa tela abre o visor.
 import { useState } from 'react';
 import { obras } from '../dados/obras.js';
-import Foto from './Foto.jsx';
-import BotaoWhats from './BotaoWhats.jsx';
+import { arquivo } from '../dados/config.js';
 
 // Os filtros saem dos próprios dados: um tema novo cria um botão sozinho.
 const temas = ['Todas', ...new Set(obras.map((o) => o.tema))];
-const rotulos = { disponivel: 'Disponível', vendida: 'Vendida', consultar: 'Sob consulta' };
 
-export default function Galeria() {
+export default function Galeria({ abrir }) {
   const [tema, setTema] = useState('Todas');
   const visiveis = tema === 'Todas' ? obras : obras.filter((o) => o.tema === tema);
 
   return (
-    <section id="galeria">
-      <h2>Galeria</h2>
-      <div className="filtros">
+    <section className="faixa" id="telas">
+      <h2>Telas</h2>
+      <p className="intro">Toque em uma tela para ver de perto e perguntar sobre ela.</p>
+      <div className="filtros" role="group" aria-label="Filtrar telas por tema">
         {temas.map((t) => (
-          <button key={t} aria-pressed={t === tema} onClick={() => setTema(t)}>
-            {t}
+          <button key={t} aria-pressed={t === tema} onClick={() => setTema(t)}>{t}</button>
+        ))}
+      </div>
+      {/* avisa o leitor de tela, já que a mudança é só visual */}
+      <p className="so-leitor" aria-live="polite">{`${visiveis.length} telas em ${tema}`}</p>
+      <div className="galeria">
+        {visiveis.map((o) => (
+          <button key={o.id} className="cartao" onClick={() => abrir(o.id, visiveis)}>
+            <span><img src={arquivo(`obras/${o.id}.jpg`)} width={o.l} height={o.a} alt={`Tela: ${o.titulo}`} loading="lazy" /></span>
+            <strong>{o.titulo}</strong>
+            <small>{[o.tema, o.ano].filter(Boolean).join(', ')}</small>
+            {o.vendida && <em className="selo">Vendida</em>}
           </button>
         ))}
       </div>
-      <ul className="grade">
-        {visiveis.map((o) => (
-          <li key={o.id}>
-            <Foto obra={o} />
-            <h3>{o.titulo}</h3>
-            {/* filter(Boolean) esconde medidas e preço que ainda estão vazios */}
-            <p>{[o.medidas, o.preco, rotulos[o.situacao]].filter(Boolean).join(' · ')}</p>
-            {/* obra vendida não oferece compra, e sim uma parecida */}
-            <BotaoWhats
-              mensagem={
-                o.situacao === 'vendida'
-                  ? `Olá, Elisa! Gostei da tela "${o.titulo}", já vendida. Você faz uma parecida?`
-                  : `Olá, Elisa! Tenho interesse na tela "${o.titulo}".`
-              }
-            >
-              {o.situacao === 'vendida' ? 'Quero uma parecida' : 'Tenho interesse'}
-            </BotaoWhats>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }

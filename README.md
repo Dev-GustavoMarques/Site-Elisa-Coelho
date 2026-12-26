@@ -2,7 +2,7 @@
 
 Site de apresentação e venda das telas da artista Elisa Coelho, com galeria filtrada por tema e contato pelo WhatsApp. Feito com React e Vite.
 
-> Em construção: as obras e as fotos ainda são exemplos.
+> Em revisão: a maioria dos títulos é provisória, faltam preços e medidas, e a publicação depende da autorização da artista.
 
 ## Como rodar
 
@@ -17,8 +17,8 @@ npm run preview  # testa a versão final
 
 ## Como atualizar
 
-- **Obras:** edite `src/dados/obras.js` e coloque as fotos em `public/obras/`.
-- **WhatsApp:** preencha `WHATSAPP` em `src/dados/config.js`.
+- **Obras:** edite `src/dados/obras.js` e coloque a foto em `public/obras/` com o mesmo nome do `id` (`.jpg`).
+- **WhatsApp e Instagram:** `src/dados/config.js`.
 
 A explicação de cada arquivo está em [GUIA_DO_CODIGO.md](GUIA_DO_CODIGO.md).
 
