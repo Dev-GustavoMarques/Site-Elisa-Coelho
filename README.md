@@ -15,13 +15,6 @@ npm run build    # gera a versão final em dist/
 npm run preview  # testa a versão final
 ```
 
-## Como atualizar
-
-- **Obras:** edite `src/dados/obras.js` e coloque a foto em `public/obras/` com o mesmo nome do `id` (`.jpg`).
-- **WhatsApp e Instagram:** `src/dados/config.js`.
-
-A explicação de cada arquivo está em [GUIA_DO_CODIGO.md](GUIA_DO_CODIGO.md).
-
 ## Direitos
 
 A licença MIT deste repositório vale **somente para o código**. As pinturas, as fotos, o nome e os textos sobre a artista pertencem a Elisa Coelho e não podem ser copiados ou usados sem autorização dela.
