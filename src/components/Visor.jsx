@@ -40,6 +40,9 @@ export default function Visor({ aberta, mudar }) {
             <h2 id="v-titulo">{obra.titulo}</h2>
             {/* sem medidas informadas, convida a perguntar em vez de inventar */}
             <p>{[obra.vendida && 'Vendida', obra.ficha || 'Técnica e medidas sob consulta', obra.ano].filter(Boolean).join(', ')}</p>
+            {/* texto escrito pela artista, só nas obras que têm */}
+            {obra.descricao && <p>{obra.descricao}</p>}
+            {obra.projeto && <p>{obra.projeto}</p>}
             <a
               className="botao cheio"
               href={linkWhatsApp(

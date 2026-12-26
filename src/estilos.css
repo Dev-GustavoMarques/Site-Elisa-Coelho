@@ -171,3 +171,66 @@ dialog[open] { display: grid; grid-template-columns: 1.7fr 1fr; }
 
 /* Selo para obra vendida */
 .selo { display: inline-block; margin-left: 8px; padding: 0 8px; border: 1px solid var(--sol); border-radius: 99px; color: var(--sol); font-size: 12px; }
+
+/* =====================================================================
+   Animações (efeitos do Vitrine CSS e do portfólio). Movimento só com
+   transform e opacity, que não travam o celular.
+   ===================================================================== */
+
+/* Barra de progresso da leitura: só aparece onde o navegador suporta */
+.progresso { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progresso { display: block; position: fixed; inset: 0 0 auto 0; z-index: 10; height: 3px; background: var(--sol); transform-origin: left; animation: progresso linear both; animation-timeline: scroll(); }
+}
+@keyframes progresso { from { transform: scaleX(0); } }
+
+/* Surgir ao rolar (quem liga a classe "visivel" é o useRevelar.js) */
+.animar .revelar { opacity: 0; transform: translateY(28px); transition: opacity .6s, transform .6s; }
+.animar .revelar.visivel { opacity: 1; transform: none; transition-delay: var(--atraso, 0s); }
+
+/* Carregamento: skeleton com brilho até a foto chegar */
+.carregador { display: block; background: linear-gradient(90deg, #2a1a33 25%, #46344f 50%, #2a1a33 75%) 0 0 / 200% 100%; animation: brilho 1.4s ease infinite; }
+.cartao .carregador img { opacity: 0; transition: opacity .6s, transform .5s; }
+.cartao .carregador.pronta { animation: none; background: none; }
+.cartao .carregador.pronta img { opacity: 1; }
+@keyframes brilho { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* Abertura: as telas da parede entram uma depois da outra, depois o texto */
+@keyframes subir { from { opacity: 0; transform: translateY(18px); } }
+.parede img, .chamada > * { animation: subir .7s cubic-bezier(.2, .7, .2, 1) both; }
+.parede img:nth-child(2) { animation-delay: .1s; }
+.parede img:nth-child(3) { animation-delay: .2s; }
+.parede img:nth-child(4) { animation-delay: .3s; }
+.parede img:nth-child(5) { animation-delay: .4s; }
+.chamada > :nth-child(1) { animation-delay: .5s; }
+.chamada > :nth-child(2) { animation-delay: .6s; }
+
+/* Visor abre com zoom leve */
+dialog[open] { animation: abrir .25s ease-out; }
+@keyframes abrir { from { opacity: 0; transform: scale(.95); } }
+
+/* Toque e clique: o botão cede um pouco */
+.botao, .filtros button { transition: background .2s, color .2s, transform .15s; }
+.botao:active, .filtros button:active, .cartao:active .carregador { transform: scale(.96); }
+
+/* Sublinhado que cresce no menu */
+nav a { background: linear-gradient(var(--sol), var(--sol)) 0 100% / 0 2px no-repeat; transition: background-size .3s; }
+nav a:focus-visible { background-size: 100% 2px; }
+
+/* Reflexo que atravessa o botão principal */
+.botao.cheio { position: relative; overflow: hidden; }
+.botao.cheio::after { content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%; background: linear-gradient(100deg, transparent, #fff7, transparent); transform: skewX(-20deg); transition: left .6s; }
+.botao.cheio:focus-visible::after { left: 125%; }
+
+/* Só onde há mouse: no toque o efeito ficaria "preso" */
+@media (hover: hover) {
+  nav a:hover { background-size: 100% 2px; }
+  .botao:hover { transform: translateY(-3px); }
+  .botao.cheio:hover::after { left: 125%; }
+}
+
+/* Quem pediu menos movimento vê tudo parado e visível */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .animar .revelar { opacity: 1; transform: none; }
+}

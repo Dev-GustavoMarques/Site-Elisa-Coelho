@@ -12,6 +12,8 @@
 | `package.json` | Dependências e comandos | Define `dev`, `build` e `preview` |
 | `src/main.jsx` | Inicia o site | Coloca o `App` dentro de `root` |
 | `src/App.jsx` | Monta a página | Empilha as seções e guarda qual tela está ampliada |
+| `src/useRevelar.js` | Surgimento ao rolar | Observa os itens com a classe `revelar`; os da direita entram logo depois dos da esquerda |
+| `src/components/Imagem.jsx` | Carregamento das telas | Mostra um brilho até a foto chegar e então a exibe |
 | `src/dados/obras.js` | Lista das telas | Um item por obra: título, tema, ano, ficha, tamanho da imagem |
 | `src/dados/config.js` | Contatos | WhatsApp, Instagram e funções que montam links e caminhos |
 | `src/components/Cabecalho.jsx` | Menu fixo | Links para as seções |
@@ -22,7 +24,7 @@
 | `src/components/Encomendas.jsx` | Retratos sob encomenda | Pares foto/pintura e três passos |
 | `src/components/Trajetoria.jsx` | Exposições | Lista fixa no próprio arquivo |
 | `src/components/Contato.jsx` | Contato | Botão do WhatsApp, telefone e Instagram |
-| `src/estilos.css` | Visual | Fundo roxo escuro, laranja do pôr do sol, ajustes para celular |
+| `src/estilos.css` | Visual e animações | Fundo roxo escuro, laranja do pôr do sol, ajustes para celular |
 | `src/fontes/` | Fonte Archivo | Arquivo local, sem depender de outro site |
 | `public/obras/` | Fotos das telas | Nome do arquivo = `id` da obra |
 | `public/fotos/` | Demais fotos | Parede, encomendas e retratos da artista |
