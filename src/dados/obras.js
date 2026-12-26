@@ -1,12 +1,17 @@
 // Lista das telas. A ordem aqui é a ordem da galeria.
 //   id     = nome do arquivo em public/obras/ (sem o .jpg)
-//   titulo = só "As goiabas da Fazenda Divinópolis" foi escrito pela Elisa;
+//   titulo = "Tucano" e "As goiabas da Fazenda Divinópolis" vieram da Elisa;
 //            os outros são PROVISÓRIOS, até ela confirmar.
 //   ano    = lido na assinatura do quadro (só quando dá para ler)
 //   ficha  = técnica e medidas, só quando a Elisa informou
 //   l, a   = largura e altura da imagem, para a página não "pular" ao carregar
 //   Para marcar como vendida, acrescente: vendida: true
 export const obras = [
+  {
+    id: "tucano", titulo: "Tucano", tema: "Pássaros", ano: 2026, ficha: "Óleo sobre tela, 40 × 40 cm", l: 1080, a: 1080,
+    descricao: "Encerrando o ano de 2026 com essa bela tela do \"tucanuçu\", também chamado de tucano-toco, com forte presença no Brasil, incluindo Amazônia e Pantanal.",
+    projeto: "Projeto do Studio Elisa Coelho, São Luís, Maranhão.",
+  },
   { id: "caravela", titulo: "Caravela ao pôr do sol", tema: "Mar", l: 814, a: 958 },
   { id: "araras", titulo: "Casal de araras", tema: "Pássaros", ano: 2025, l: 864, a: 1074 },
   { id: "girassois", titulo: "Girassóis", tema: "Flores", l: 1082, a: 1076 },

@@ -15,11 +15,11 @@ const passos = [
 export default function Encomendas() {
   return (
     <section className="faixa" id="encomendas">
-      <h2>Da sua foto para a tela</h2>
+      <h2 className="revelar">Da sua foto para a tela</h2>
       <p className="intro">Eternize a imagem de quem você ama. Estes retratos foram pintados por encomenda, a partir de fotos.</p>
       <div className="pares">
         {pares.map((p) => (
-          <figure key={p.id}>
+          <figure key={p.id} className="revelar">
             <div>
               <img src={arquivo(`fotos/${p.id}-foto.jpg`)} alt={p.foto} loading="lazy" />
               <img src={arquivo(`fotos/${p.id}-pintura.jpg`)} alt={p.pintura} loading="lazy" />
@@ -30,7 +30,7 @@ export default function Encomendas() {
       </div>
       <div className="passos">
         {passos.map(([titulo, texto]) => (
-          <div key={titulo}><h3>{titulo}</h3><p>{texto}</p></div>
+          <div key={titulo} className="revelar"><h3>{titulo}</h3><p>{texto}</p></div>
         ))}
       </div>
       <a className="botao cheio" href={linkWhatsApp('Olá, Elisa! Quero encomendar uma pintura a partir de uma foto.')}>Enviar minha foto pelo WhatsApp</a>

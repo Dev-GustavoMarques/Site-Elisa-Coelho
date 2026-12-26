@@ -9,15 +9,18 @@ import Trajetoria from './components/Trajetoria.jsx';
 import Contato from './components/Contato.jsx';
 import Visor from './components/Visor.jsx';
 import { obras } from './dados/obras.js';
+import useRevelar from './useRevelar.js';
 
 export default function App() {
   // null = visor fechado. Senão: { id da obra aberta, lista em que as setas navegam }
   const [aberta, setAberta] = useState(null);
+  useRevelar(); // liga o surgimento ao rolar
   const abrir = (id, lista = obras) => setAberta({ id, lista });
 
   return (
     <>
       <a className="pular" href="#telas">Ir para as telas</a>
+      <div className="progresso" aria-hidden="true" />
       <Cabecalho />
       <main>
         <Abertura />
